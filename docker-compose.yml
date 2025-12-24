@@ -1,0 +1,14 @@
+services:
+  helix-alpha:
+    build: .
+    container_name: helix-alpha-engine
+    ports:
+      - "8501:8501"
+    volumes:
+      # Mount source code for live reloading during development
+      - .:/app
+      # Exclude venv from the volume mount
+      - /app/venv
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
